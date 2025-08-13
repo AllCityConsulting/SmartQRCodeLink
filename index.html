@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecting to SMS…</title>
+  <script>
+    const url = new URL(window.location.href);
+    const msg = url.searchParams.get("msg") || "default";
+
+    const messages = {
+      westmiami: "Please text me the INFO on the Pre-FORECLOSURE Property in West Miami.",
+      wynwood: "I'm interested in the DUPLEX in Wynwood. Please send me the info.",
+      default: "I'm interested in the property. Please send me more details."
+    };
+
+    const sms = `sms:+17864888800?&body=${encodeURIComponent(messages[msg])}`;
+    window.location.href = sms;
+  </script>
+</head>
+<body>
+  <p>Redirecting to your SMS app...</p>
+</body>
+</html>
